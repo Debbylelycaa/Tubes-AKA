@@ -9,10 +9,11 @@ class AnalysisService
         $startTime = microtime(true);
         $result = [];
         foreach ($transactions as $t) {
-            $cat = $t['category'];
-            $totalHarga = (int)$t['price'] * (int)$t['quantity'];
-
-            $result[$cat] = ($result[$cat] ?? 0) + $totalHarga;
+           if ($t['is_promo']) {
+                $cat = $t['category'];
+                $totalHarga = (int)$t['price'] * (int)$t['quantity'];
+                $result[$cat] = ($result[$cat] ?? 0) + $totalHarga;
+            }
         }
         $endTime = microtime(true);
         return ['data' => $result, 'time' => $endTime - $startTime];
@@ -29,19 +30,28 @@ class AnalysisService
     private function recursiveLogic($transactions)
     {
         $n = count($transactions);
-        if ($n <= 1) {
-            if ($n === 1 && $transactions[0]['is_promo']) {
-                return [$transactions[0]['category'] => 1];
+
+        // Base Case
+        if ($n === 0) {
+            return [];
+        }
+        if ($n === 1) {
+            $t = $transactions[0];
+            if ($t['is_promo']) {
+                $total = (int)$t['price'] * (int)$t['quantity'];
+                return [$t['category'] => $total];
             }
             return [];
         }
 
+        // Divide
         $mid = floor($n / 2);
         $left = $this->recursiveLogic(array_slice($transactions, 0, $mid));
         $right = $this->recursiveLogic(array_slice($transactions, $mid));
 
-        foreach ($right as $cat => $count) {
-            $left[$cat] = ($left[$cat] ?? 0) + $count;
+        // Combine (Merge Results)
+        foreach ($right as $cat => $total) {
+            $left[$cat] = ($left[$cat] ?? 0) + $total;
         }
         return $left;
     }

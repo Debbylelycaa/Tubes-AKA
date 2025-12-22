@@ -1,0 +1,2 @@
+transaction_id,user_id,product,category,quantity,price,is_promo,transaction_time
+TX001,USR25,"Minyak Goreng",Groceries,4,500000,true,"2025-12-19 17:12:47"

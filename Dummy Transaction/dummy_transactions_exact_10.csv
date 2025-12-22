@@ -1,0 +1,11 @@
+transaction_id,user_id,product,category,quantity,price,is_promo,transaction_time
+TX001,USR75,"Beras 5kg",Groceries,3,1200000,true,"2025-12-19 17:12:47"
+TX002,USR98,"Bola Futsal",Sports,1,500000,true,"2025-12-19 17:13:47"
+TX003,USR45,"Skincare A",Beauty,3,75000,true,"2025-12-19 17:14:47"
+TX004,USR12,"Bola Futsal",Sports,3,100000,true,"2025-12-19 17:15:47"
+TX005,USR95,"Serum C",Beauty,1,150000,true,"2025-12-19 17:16:47"
+TX006,USR36,"Bola Futsal",Sports,4,75000,true,"2025-12-19 17:17:47"
+TX007,USR18,"Lipstick B",Beauty,3,150000,true,"2025-12-19 17:18:47"
+TX008,USR66,"Mouse Logitech",Electronics,4,500000,true,"2025-12-19 17:19:47"
+TX009,USR61,"Tas Kulit",Fashion,4,1200000,false,"2025-12-19 17:20:47"
+TX010,USR72,"Bola Futsal",Sports,2,75000,false,"2025-12-19 17:21:47"

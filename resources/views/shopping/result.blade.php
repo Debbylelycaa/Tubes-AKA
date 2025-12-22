@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>Dashboard Analisis Promo</title>
+    <title>Dealytics</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
@@ -23,14 +23,14 @@
                 <p class="text-gray-500">Total data dianalisis: <strong>{{ $n }}</strong> transaksi.</p>
             </div>
             <a href="{{ route('shopping.index') }}"
-                class="bg-orange-500 hover:bg-orange-600 text-white px-6 py-2 rounded-xl shadow-lg transition">Analisis
+                class="bg-orange-500 hover:bg-orange-600 text-white px-6 py-2 rounded-xl shadow-lg transition">< Analisis
                 Lagi</a>
         </div>
 
         <div class="grid md:grid-cols-3 gap-8">
             <div class="md:col-span-1 bg-white p-6 rounded-3xl shadow-sm border border-orange-100">
                 <h3 class="text-lg font-semibold mb-4 text-orange-600 border-b pb-2">Detail Per Kategori</h3>
-                <div class="overflow-y-auto max-h-[400px]">
+                <div class="overflow-y-auto max-h-[580px]">
                     <table class="w-full text-left">
                         <thead>
                             <tr class="text-gray-400 text-sm italic">

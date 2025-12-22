@@ -21,19 +21,31 @@ class AnalysisController extends Controller
     }
 
     public function upload(Request $request) {
-        $request->validate(['file' => 'required|mimes:csv,txt|max:10240']);
+        $request->validate([
+            'file' => 'required|mimes:csv,txt|max:10240',
+        ], [
+            'file.required' => 'Pilih file CSV.',
+            'file.mimes' => 'Format file harus .csv atau .txt.',
+            'file.max' => 'Ukuran file maksimal 10MB.'
+        ]);
+
         try {
             Transaction::truncate();
             Excel::import(new TransactionsImport, $request->file('file'));
             return redirect()->route('shopping.result');
         } catch (\Exception $e) {
-            return back()->with('error', 'Format file salah!');
+            return back()->with('error', 'Isi file tidak sesuai format atau kosong.');
         }
     }
 
     public function showResult() {
         $transactions = Transaction::all()->toArray();
         $n = count($transactions);
+
+        if ($n === 0) {
+            return redirect()->route('shopping.index')
+                ->with('error', 'Data tidak ditemukan! Pastikan file CSV Anda memiliki isi transaksi.');
+        }
 
         $iterative = $this->service->analyzeIterative($transactions);
         $recursive = $this->service->analyzeRecursive($transactions);
